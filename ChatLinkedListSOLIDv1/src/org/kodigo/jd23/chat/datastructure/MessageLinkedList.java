@@ -13,9 +13,10 @@ import org.kodigo.jd23.chat.model.Message;
  *
  * ... next: (5). Chat.java
  */
-public class MessageLinkedList {
+public class MessageLinkedList implements MessageDataStore {
     private MessageNode head;
 
+    @Override
     public void add(Message message) {
         MessageNode newMessageNode = new MessageNode(message);
 
@@ -31,6 +32,26 @@ public class MessageLinkedList {
         }
     }
 
+    @Override
+    public void remove(Message message) {
+        if (head == null) return;
+
+        if (head.message.equals(message)) {
+            head = head.next;
+            return;
+        }
+
+        MessageNode current = head;
+        while (current.next != null) {
+            if (current.next.message.equals(message)) {
+                current.next = current.next.next;
+                return;
+            }
+            current = current.next;
+        }
+    }
+
+    @Override
     public boolean isEmpty() {
         return head == null;
     }
@@ -41,6 +62,7 @@ public class MessageLinkedList {
      *
      * ... next: (10.1) Paso 3: (3.1)Modificar Chat.java
      */
+    @Override
     public void forEachMessage(MessageProcessor processor) {
         MessageNode current = head;
         while (current != null) {
